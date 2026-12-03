@@ -11,6 +11,10 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'connectionString' of 'LS_Azure_Blob_Storage1'"
 		},
+		"ScheduleTrigger_properties_PL_PARAMETER_PASSING_parameters_P_FILE_NAME": {
+			"type": "string",
+			"defaultValue": "customers-1000.csv"
+		},
 		"Second_trigger2_properties_PL_PARAMETER_PASSING_parameters_P_FILE_NAME": {
 			"type": "string",
 			"defaultValue": "customers-100.csv"
@@ -48,6 +52,9 @@
 					},
 					"LS_Azure_Blob_Storage1_connectionString": {
 						"value": "[parameters('LS_Azure_Blob_Storage1_connectionString')]"
+					},
+					"ScheduleTrigger_properties_PL_PARAMETER_PASSING_parameters_P_FILE_NAME": {
+						"value": "[parameters('ScheduleTrigger_properties_PL_PARAMETER_PASSING_parameters_P_FILE_NAME')]"
 					},
 					"Second_trigger2_properties_PL_PARAMETER_PASSING_parameters_P_FILE_NAME": {
 						"value": "[parameters('Second_trigger2_properties_PL_PARAMETER_PASSING_parameters_P_FILE_NAME')]"
