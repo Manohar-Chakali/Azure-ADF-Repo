@@ -6,7 +6,7 @@
 			"type": "LinkedServiceReference"
 		},
 		"folder": {
-			"name": "Day1"
+			"name": "Blob_CSV"
 		},
 		"annotations": [],
 		"type": "DelimitedText",

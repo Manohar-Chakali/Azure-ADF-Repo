@@ -14,7 +14,7 @@
 			}
 		},
 		"folder": {
-			"name": "Day3"
+			"name": "Blob_CSV"
 		},
 		"annotations": [],
 		"type": "DelimitedText",
@@ -25,7 +25,10 @@
 					"value": "@dataset().FileName",
 					"type": "Expression"
 				},
-				"folderPath": "@dataset().FolderName",
+				"folderPath": {
+					"value": "@dataset().FolderName",
+					"type": "Expression"
+				},
 				"container": "adf-container"
 			},
 			"columnDelimiter": ",",
