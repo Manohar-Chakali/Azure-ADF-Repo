@@ -31,6 +31,14 @@
 			"type": "string",
 			"defaultValue": "sample-bom.csv"
 		},
+		"TR_Event_Based_properties_PL_Event_Based_CSV_Copy_parameters_PP_File_Name": {
+			"type": "string",
+			"defaultValue": "@triggerBody().fileName"
+		},
+		"TR_Event_Based_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/f86fb90a-e9d6-4563-8930-d3cb0840f171/resourceGroups/rg_dummy1/providers/Microsoft.Storage/storageAccounts/qctadlsgen2"
+		},
 		"containerUri": {
 			"type": "string",
 			"metadata": "URI to storage account containing linked ARM templates"
@@ -75,6 +83,12 @@
 					},
 					"TumblingTrigger1_properties_pipeline_parameters_P_FILE_NAME": {
 						"value": "[parameters('TumblingTrigger1_properties_pipeline_parameters_P_FILE_NAME')]"
+					},
+					"TR_Event_Based_properties_PL_Event_Based_CSV_Copy_parameters_PP_File_Name": {
+						"value": "[parameters('TR_Event_Based_properties_PL_Event_Based_CSV_Copy_parameters_PP_File_Name')]"
+					},
+					"TR_Event_Based_properties_typeProperties_scope": {
+						"value": "[parameters('TR_Event_Based_properties_typeProperties_scope')]"
 					}
 				}
 			},

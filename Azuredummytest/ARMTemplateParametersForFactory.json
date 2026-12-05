@@ -22,6 +22,12 @@
 		},
 		"TumblingTrigger1_properties_pipeline_parameters_P_FILE_NAME": {
 			"value": "sample-bom.csv"
+		},
+		"TR_Event_Based_properties_PL_Event_Based_CSV_Copy_parameters_PP_File_Name": {
+			"value": "@triggerBody().fileName"
+		},
+		"TR_Event_Based_properties_typeProperties_scope": {
+			"value": "/subscriptions/f86fb90a-e9d6-4563-8930-d3cb0840f171/resourceGroups/rg_dummy1/providers/Microsoft.Storage/storageAccounts/qctadlsgen2"
 		}
 	}
 }
