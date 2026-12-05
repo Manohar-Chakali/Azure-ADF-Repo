@@ -5,8 +5,14 @@
 		"factoryName": {
 			"value": "Azuredummytest"
 		},
+		"LS_ADLS_qctadlsgen2_accountKey": {
+			"value": ""
+		},
 		"LS_Azure_Blob_Storage1_connectionString": {
 			"value": ""
+		},
+		"LS_ADLS_qctadlsgen2_properties_typeProperties_url": {
+			"value": "https://qctadlsgen2.dfs.core.windows.net/"
 		},
 		"ScheduleTrigger_properties_PL_PARAMETER_PASSING_parameters_P_FILE_NAME": {
 			"value": "customers-1000.csv"
