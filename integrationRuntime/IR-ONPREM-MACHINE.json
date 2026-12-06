@@ -1,0 +1,6 @@
+{
+	"name": "IR-ONPREM-MACHINE",
+	"properties": {
+		"type": "SelfHosted"
+	}
+}
