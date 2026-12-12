@@ -1750,6 +1750,56 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/linkedServices/LS_ADLS_qctadlsgen2')]"
 			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/PL_DF_JOIN_Cust_orders_Data')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Join_Data_flow_Cust_Orders",
+						"type": "ExecuteDataFlow",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"dataflow": {
+								"referenceName": "DF_JOIN_CONDTION",
+								"type": "DataFlowReference",
+								"parameters": {},
+								"datasetParameters": {
+									"customersSource": {},
+									"OrdersSource": {},
+									"sinkCustomersOrdersData": {}
+								}
+							},
+							"staging": {},
+							"compute": {
+								"coreCount": 8,
+								"computeType": "General"
+							},
+							"traceLevel": "Fine"
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"folder": {
+					"name": "Day10(DataFlow)"
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/dataflows/DF_JOIN_CONDTION')]"
+			]
 		}
 	]
 }
