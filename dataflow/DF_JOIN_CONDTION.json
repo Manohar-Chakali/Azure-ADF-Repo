@@ -1,0 +1,94 @@
+{
+	"name": "DF_JOIN_CONDTION",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_customers_Source_CSV",
+						"type": "DatasetReference"
+					},
+					"name": "customersSource"
+				},
+				{
+					"dataset": {
+						"referenceName": "DS_orders_Source_CSV",
+						"type": "DatasetReference"
+					},
+					"name": "OrdersSource"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_DF_Cust_Oredrs_JSON",
+						"type": "DatasetReference"
+					},
+					"name": "sinkCustomersOrdersData"
+				}
+			],
+			"transformations": [
+				{
+					"name": "joinCustomers"
+				},
+				{
+					"name": "selectCustOrdertables"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          CustomerID as short,",
+				"          FullName as string,",
+				"          City as string,",
+				"          Tier as string,",
+				"          SignupDate as date",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     partitionBy('hash', 1)) ~> customersSource",
+				"source(output(",
+				"          OrderID as short,",
+				"          CustomerID as short,",
+				"          OrderDate as date,",
+				"          OrderAmount as double,",
+				"          OrderStatus as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     partitionBy('hash', 1)) ~> OrdersSource",
+				"customersSource, OrdersSource join(customersSource@CustomerID == OrdersSource@CustomerID,",
+				"     joinType:'left',",
+				"     matchType:'exact',",
+				"     ignoreSpaces: false,",
+				"     partitionBy('hash', 1),",
+				"     broadcast: 'auto')~> joinCustomers",
+				"joinCustomers select(mapColumn(",
+				"          CustomerID = customersSource@CustomerID,",
+				"          FullName,",
+				"          City,",
+				"          Tier,",
+				"          SignupDate,",
+				"          OrderID,",
+				"          OrderDate,",
+				"          OrderAmount,",
+				"          OrderStatus",
+				"     ),",
+				"     partitionBy('hash', 1),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> selectCustOrdertables",
+				"selectCustOrdertables sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:['Customers_Orders_Join_Data'],",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     partitionBy('hash', 1)) ~> sinkCustomersOrdersData"
+			]
+		}
+	}
+}

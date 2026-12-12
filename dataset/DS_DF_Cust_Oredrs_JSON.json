@@ -1,0 +1,19 @@
+{
+	"name": "DS_DF_Cust_Oredrs_JSON",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_ADLS_qctadlsgen2",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"folderPath": "Data_Flow_Folder_Target",
+				"fileSystem": "adls-container"
+			}
+		},
+		"schema": {}
+	}
+}
