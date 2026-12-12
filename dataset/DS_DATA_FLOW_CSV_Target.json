@@ -13,8 +13,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "Sorted_Customer_Data_BY_Country",
-				"folderPath": "Data_Flow_Folder_Target",
+				"folderPath": "Data_Flow_Folder_Target/Sorted_Customer_Data_BY_Country",
 				"fileSystem": "adls-container"
 			},
 			"columnDelimiter": ",",
