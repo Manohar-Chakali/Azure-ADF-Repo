@@ -11,8 +11,20 @@
 		"LS_Azure_Blob_Storage1_connectionString": {
 			"value": ""
 		},
+		"LS_SQL_SERVER_ONPREM_password": {
+			"value": ""
+		},
 		"LS_ADLS_qctadlsgen2_properties_typeProperties_url": {
 			"value": "https://qctadlsgen2.dfs.core.windows.net/"
+		},
+		"LS_SQL_SERVER_ONPREM_properties_typeProperties_server": {
+			"value": "DESKTOP-DL1JSBI\\SQLEXPRESS"
+		},
+		"LS_SQL_SERVER_ONPREM_properties_typeProperties_database": {
+			"value": "AdventureWorks2025"
+		},
+		"LS_SQL_SERVER_ONPREM_properties_typeProperties_userName": {
+			"value": "qct_user1"
 		},
 		"ScheduleTrigger_properties_PL_PARAMETER_PASSING_parameters_P_FILE_NAME": {
 			"value": "customers-1000.csv"
@@ -20,14 +32,14 @@
 		"Second_trigger2_properties_PL_PARAMETER_PASSING_parameters_P_FILE_NAME": {
 			"value": "customers-100.csv"
 		},
-		"TumblingTrigger1_properties_pipeline_parameters_P_FILE_NAME": {
-			"value": "sample-bom.csv"
-		},
 		"TR_Event_Based_properties_PL_Event_Based_CSV_Copy_parameters_PP_File_Name": {
 			"value": "@triggerBody().fileName"
 		},
 		"TR_Event_Based_properties_typeProperties_scope": {
 			"value": "/subscriptions/f86fb90a-e9d6-4563-8930-d3cb0840f171/resourceGroups/rg_dummy1/providers/Microsoft.Storage/storageAccounts/qctadlsgen2"
+		},
+		"TumblingTrigger1_properties_pipeline_parameters_P_FILE_NAME": {
+			"value": "sample-bom.csv"
 		}
 	}
 }
