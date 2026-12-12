@@ -1070,11 +1070,13 @@
 						"     caseInsensitive: true) ~> sortColumnData",
 						"sortColumnData sink(allowSchemaDrift: true,",
 						"     validateSchema: false,",
+						"     truncate: true,",
 						"     umask: 0022,",
 						"     preCommands: [],",
 						"     postCommands: [],",
 						"     skipDuplicateMapInputs: true,",
-						"     skipDuplicateMapOutputs: true) ~> sinkToTarget"
+						"     skipDuplicateMapOutputs: true,",
+						"     partitionBy('roundRobin', 2)) ~> sinkToTarget"
 					]
 				}
 			},
